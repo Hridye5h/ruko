@@ -7,6 +7,15 @@
 <meta name="referrer" content="no-referrer">
 <title>Ruko: check a message before you act</title>
 <meta name="description" content="Paste a suspicious message or screenshot and see the warning signs, in Hindi or English. Nothing is uploaded.">
+<meta property="og:title" content="Got a strange message? Stop and check it first.">
+<meta property="og:description" content="Paste a message or screenshot and see the scam warning signs, in Hindi or English. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hridye5h.github.io/ruko/">
+<meta property="og:image" content="https://hridye5h.github.io/ruko/docs/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red stop sign reading रुको, next to the words: Got a strange message? Stop and check it first.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161c1b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -53,7 +62,26 @@
       <h3 data-t="where"></h3>
       <p id="marked" class="marked"></p>
     </div>
-    <button type="button" id="share" data-t="share"></button>
+    <div class="row">
+      <button type="button" id="share" data-t="share"></button>
+      <button type="button" id="wrong" class="quiet" data-t="wrong" aria-expanded="false" aria-controls="report"></button>
+    </div>
+    <form id="report" class="report" hidden>
+      <h3 data-t="reportTitle"></h3>
+      <fieldset>
+        <legend data-t="reportAsk"></legend>
+        <label><input type="radio" name="expected" value="scam"> <span data-t="isScam"></span></label>
+        <label><input type="radio" name="expected" value="normal"> <span data-t="isNormal"></span></label>
+      </fieldset>
+      <label for="report-text" data-t="reportLabel"></label>
+      <textarea id="report-text" rows="5" maxlength="4000" spellcheck="false" autocomplete="off" aria-describedby="report-note"></textarea>
+      <p id="report-note" data-t="reportNote"></p>
+      <div class="row">
+        <button type="submit" class="main" data-t="reportGithub"></button>
+        <button type="button" id="report-share" data-t="reportShare"></button>
+      </div>
+      <p id="report-status" class="status" role="status"></p>
+    </form>
   </section>
 </main>
 <aside>
@@ -65,7 +93,11 @@
   </ol>
   <p><a class="call" href="tel:1930" data-t="call"></a> <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a></p>
 </aside>
-<footer><p data-t="limits"></p><p data-t="private"></p></footer>
+<footer>
+  <p data-t="limits"></p>
+  <p data-t="private"></p>
+  <p><span id="updated"></span> <a href="https://github.com/Hridye5h/ruko" rel="noopener noreferrer" target="_blank" data-t="source"></a></p>
+</footer>
 <noscript>Ruko needs JavaScript, because the check runs on your own device.</noscript>
 </body>
 </html>

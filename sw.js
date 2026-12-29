@@ -1,7 +1,7 @@
 // Makes Ruko work offline and lets other apps share a message to it.
-const CACHE = 'ruko-v1';
+const CACHE = 'ruko-v2';
 const SHARED = 'ruko-shared';
-const SHELL = ['./', 'style.css', 'icon.svg', 'manifest.webmanifest', 'src/app.js', 'src/engine.js', 'src/rules.js', 'src/words.js',
+const SHELL = ['./', 'style.css', 'icon.svg', 'manifest.webmanifest', 'src/app.js', 'src/engine.js', 'src/rules.js', 'src/words.js', 'src/report.js', 'src/version.js',
   'vendor/mukta/latin-400.woff2', 'vendor/mukta/latin-700.woff2', 'vendor/mukta/devanagari-400.woff2', 'vendor/mukta/devanagari-700.woff2'];
 
 self.addEventListener('install', (event) => {

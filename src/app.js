@@ -1,5 +1,7 @@
 import { check, highlights } from './engine.js';
 import { words, examples } from './words.js';
+import { mask, reportText, reportUrl, ISSUES } from './report.js';
+import { update } from './version.js';
 
 const $ = (id) => document.getElementById(id);
 const message = $('message');
@@ -22,6 +24,11 @@ function el(tag, text) {
 function setStatus(key) {
   status = key;
   $('status').textContent = key ? words[lang][key] : '';
+}
+
+function closeReport() {
+  $('report').hidden = true;
+  $('wrong').setAttribute('aria-expanded', 'false');
 }
 
 function showResult() {
@@ -67,6 +74,7 @@ function runCheck({ focus = true } = {}) {
     return;
   }
   last = { text, result };
+  closeReport();
   if (status === 'empty') setStatus('');
   showResult();
   if (focus) {
@@ -86,6 +94,9 @@ function setLanguage(next) {
     button.onclick = () => { message.value = example.text[lang]; setStatus(''); runCheck(); };
     return button;
   }));
+  const date = new Date(`${update.date}T00:00`).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'long' });
+  $('updated').textContent = words[lang][update.reports ? 'updatedFrom' : 'updated'].replace('{date}', date).replace('{n}', update.reports);
+  $('report-status').textContent = '';
   setStatus(status);
   showResult();
 }
@@ -135,6 +146,49 @@ async function shareWarning() {
   }
 }
 
+function openReport() {
+  const opening = $('report').hidden;
+  $('report').hidden = !opening;
+  $('wrong').setAttribute('aria-expanded', opening);
+  if (!opening) return;
+  $('report-status').textContent = '';
+  $('report-text').value = mask(last.text);
+  // Red can only be wrong one way, and so can "no signs found".
+  for (const radio of $('report').elements.expected) radio.checked = radio.value === { red: 'normal', none: 'scam' }[last.result.level];
+  $('report').scrollIntoView({ block: 'nearest' });
+}
+
+/** The report as the person left it, or null after telling them what is missing. */
+function readReport() {
+  const report = { message: $('report-text').value.trim(), shown: last.result.level, expected: $('report').elements.expected.value };
+  const missing = !report.message ? 'reportEmpty' : !report.expected ? 'reportPick' : '';
+  $('report-status').textContent = missing && words[lang][missing];
+  return missing ? null : report;
+}
+
+async function postReport() {
+  const report = readReport();
+  if (!report) return;
+  const url = reportUrl(report);
+  window.open(url ?? `${ISSUES}?template=wrong-result.yml`, '_blank', 'noopener');
+  let key = 'reportOpened';
+  if (!url) key = await navigator.clipboard.writeText(report.message).then(() => 'reportLong', () => 'reportFailed');
+  $('report-status').textContent = words[lang][key];
+}
+
+async function sendReport() {
+  const report = readReport();
+  if (!report) return;
+  const text = reportText(report);
+  try {
+    if (navigator.share) return await navigator.share({ text });
+    await navigator.clipboard.writeText(text);
+    $('report-status').textContent = words[lang].reportCopied;
+  } catch (error) {
+    if (error.name !== 'AbortError') $('report-status').textContent = words[lang].reportFailed;
+  }
+}
+
 async function openShared() {
   if (!location.search.includes('shared') || !('caches' in window)) return;
   history.replaceState(null, '', './');
@@ -154,6 +208,9 @@ $('clear').onclick = () => { message.value = ''; last = null; setStatus(''); sho
 $('pick').onclick = () => $('file').click();
 $('file').onchange = (event) => { const [file] = event.target.files; event.target.value = ''; if (file) readScreenshot(file); };
 $('share').onclick = shareWarning;
+$('wrong').onclick = openReport;
+$('report').onsubmit = (event) => { event.preventDefault(); postReport(); };
+$('report-share').onclick = sendReport;
 document.onpaste = (event) => {
   const file = [...(event.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
   if (file) { event.preventDefault(); readScreenshot(file); }

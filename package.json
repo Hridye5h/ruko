@@ -9,6 +9,7 @@
     "start": "node scripts/serve.js",
     "test": "node --test",
     "bench": "node scripts/bench.js",
+    "batch": "node scripts/batch.js",
     "vendor": "node scripts/vendor.js"
   },
   "devDependencies": {

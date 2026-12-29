@@ -68,6 +68,13 @@ textarea { display: block; width: 100%; padding: 14px 16px; font: inherit; color
 .marked { margin: 8px 0 24px; padding: 14px 16px; background: var(--paper); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
 mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
+.report { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.report fieldset { border: 0; padding: 0; margin: 12px 0 16px; }
+.report legend { padding: 0; }
+.report fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 24px 0 0; cursor: pointer; }
+.report input[type='radio'] { width: 20px; height: 20px; margin: 0; accent-color: var(--blue); }
+#report-note { margin-top: 8px; color: var(--soft); max-width: 62ch; }
+
 aside { padding: 28px 0; border-top: 2px solid var(--ink); }
 aside h2 { font-size: 26px; line-height: 1.3; }
 aside ol { padding-left: 1.3em; margin: 10px 0 20px; max-width: 68ch; }

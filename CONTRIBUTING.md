@@ -2,7 +2,9 @@
 
 ## Send a message Ruko got wrong
 
-Open an issue with the text and what Ruko should have said. **Before posting, replace
+Choose **Ruko got this wrong** after a check, or
+[open a report](https://github.com/Hridye5h/ruko/issues/new?template=wrong-result.yml).
+**Before posting, replace
 every name, phone number, account number, address and code** with something like
 `98XXXXXX10`. Break any scam link by writing `[.]` for the dots.
 

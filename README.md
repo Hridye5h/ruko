@@ -9,7 +9,9 @@ plain Hindi or English: fake police calls, blocked accounts, lottery wins, easy
 jobs, sure profits, imitation links and more. Paste the text, or give it a
 screenshot.
 
-- **Private.** The check runs on your device. Messages and screenshots are not uploaded.
+![Ruko showing a red stop sign for a fake bank message, with each warning sign explained](docs/result.png)
+
+- **Private.** The check runs on your device. Messages and screenshots are not uploaded. A message leaves your device only if you choose to report it.
 - **Explains itself.** It shows which words are the problem, why, and what to do.
 - **Works offline** after the first visit. Screenshot reading works offline once you have used it.
 - **Installs on Android**, so you can share a message from another app straight to Ruko.
@@ -60,7 +62,18 @@ and run `npm run bench -- --sms path/to/SMSSpamCollection`.
 ## Help improve it
 
 The most useful thing you can send is **a scam message Ruko missed**, or an honest
-one it flagged. See [CONTRIBUTING.md](CONTRIBUTING.md). New languages are welcome.
+one it flagged. After any check, choose **Ruko got this wrong**, or
+[open a report](https://github.com/Hridye5h/ruko/issues/new?template=wrong-result.yml).
+
+Reports are handled in batches:
+
+1. A batch is ready when 5 different reports are waiting, or one has waited 14 days.
+2. Each report becomes a test message, and the rules are changed until it passes
+   without breaking any earlier one.
+3. The maintainer reviews the update before it goes live, and the reports it used are closed.
+
+Every batch is listed in [CHANGELOG.md](CHANGELOG.md). To help with rules or add a
+language, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
