@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Ruko: check a message before you act</title>
+<meta name="description" content="Paste a suspicious message or screenshot and see the warning signs, in Hindi or English. Nothing is uploaded.">
+<meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <p class="name" translate="no">Ruko <span lang="hi">रुको</span></p>
+  <div class="langs" role="group" aria-label="Language / भाषा">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="hi" lang="hi">हिंदी</button>
+  </div>
+</header>
+<main>
+  <section class="ask">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <form id="form">
+      <label for="message" data-t="label"></label>
+      <textarea id="message" rows="6" maxlength="20000" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row">
+        <button type="submit" class="main" data-t="check"></button>
+        <button type="button" id="pick" data-t="screenshot"></button>
+        <button type="button" id="clear" class="quiet" data-t="clear" hidden></button>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </form>
+    <div id="examples" class="examples">
+      <h2 data-t="tryOne"></h2>
+      <div id="example-list"></div>
+    </div>
+  </section>
+  <section id="result" class="result" tabindex="-1" aria-live="polite" hidden>
+    <div class="verdict">
+      <svg id="sign" viewBox="0 0 200 200" aria-hidden="true"><path id="sign-back"/><path id="sign-line"/><text id="sign-word" x="100" lang="hi"></text></svg>
+      <div><h2 id="verdict"></h2><p id="verdict-text"></p></div>
+    </div>
+    <div id="why">
+      <h3 data-t="why"></h3>
+      <ul id="reasons"></ul>
+      <h3 data-t="where"></h3>
+      <p id="marked" class="marked"></p>
+    </div>
+    <button type="button" id="share" data-t="share"></button>
+  </section>
+</main>
+<aside>
+  <h2 data-t="lostTitle"></h2>
+  <ol>
+    <li data-t="lost1"></li>
+    <li data-t="lost2"></li>
+    <li data-t="lost3"></li>
+  </ol>
+  <p><a class="call" href="tel:1930" data-t="call"></a> <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a></p>
+</aside>
+<footer><p data-t="limits"></p><p data-t="private"></p></footer>
+<noscript>Ruko needs JavaScript, because the check runs on your own device.</noscript>
+</body>
+</html>

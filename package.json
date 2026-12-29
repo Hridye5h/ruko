@@ -1,0 +1,20 @@
+{
+  "name": "ruko",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private scam message checker in Hindi and English. Runs entirely in your browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "bench": "node scripts/bench.js",
+    "vendor": "node scripts/vendor.js"
+  },
+  "devDependencies": {
+    "@fontsource/mukta": "6.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/hin": "1.0.0",
+    "tesseract.js": "7.0.0"
+  }
+}
